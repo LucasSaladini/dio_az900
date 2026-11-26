@@ -257,3 +257,45 @@ Or simply:
 ./scripts/cidr_calculator.sh 24
 ```
 
+## Hands-on Lab Evidences (Floci-AZ Integration)
+
+### 1. Azure Blob Storage (Container: `stlabaz900`)
+
+Blob storage serves as the primary repository for unstructured digital assets.
+
+| Provisioning Form                                | Container Dashboard                                         |
+| ------------------------------------------------ | ----------------------------------------------------------- |
+| [Blob Container](images/stlabaz900_creation.png) | [Blob Container Dashboard](images/stlabaz900_dashboard.png) |
+
+**Object Upload && File Inspection:** [Blob Container Inspection](images/stlabaz900_file.png)
+
+---
+
+### 2. Azure Table Storage (Table: `tabelaclientes`)
+
+Table storage manages structured NoSQL key-attribute records without requiring predefined schemas.
+
+| Table Provisioning Form                          | Active Table Dashboard                                      |
+| ------------------------------------------------ | ----------------------------------------------------------- |
+| [Table Storage](images/tabclientes_creation.png) | [Table Storage Dashboard](images/tabclientes_dashboard.png) |
+
+---
+
+### 3. Azure Queue Storage (Queue: `pedidos-processamento`)
+
+Queue storage facilitates reliable, asynchronous messaging between distributed components to decouple application workflows.
+
+| Queue Provisioning Form                            | Active Queue Dashboard                              |
+| -------------------------------------------------- | --------------------------------------------------- |
+| [Queue Storage](images/pedidos_queue_creation.png) | [Queue Storage](images/pedidos_queue_dashboard.png) |
+
+---
+
+## 🌐 Public Access Endpoints
+
+Each Azure Storage service exposes a public REST endpoint constructed using the Storage Account name:
+
+- **Blob Service Endpoint:** `https://<storage-account-name>.blob.core.windows.net`
+- **File Service Endpoint:** `https://<storage-account-name>.file.core.windows.net`
+- **Queue Service Endpoint:** `https://<storage-account-name>.queue.core.windows.net`
+- **Table Service Endpoint:** `https://<storage-account-name>.table.core.windows.net`
