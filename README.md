@@ -11,6 +11,7 @@ This repository contains notes and learnings from the DIO AZ-900 Certification B
   - [CapEx vs. OpEx](#capex-vs-opex)
   - [Cloud Benefits](#cloud-benefits)
   - [Virtual Machines & Local Lab](#virtual-machines--local-lab-floci-az)
+  - [Storage & Local Lab (Floci-AZ)](#storage--local-lab-floci-az)
 
 ## Lessons Learned
 
@@ -61,6 +62,7 @@ The cloud provides numerous benefits for its users. Among the benefits there are
 7. [Governance & Compliance](#governance--compliance)
 8. [Manageability](#manageability)
 9. [Virtual Machines & Local Lab (Floci-AZ)](#virtual-machines--local-lab-floci-az)
+10. [Storage & Local Lab (Floci-AZ)](#storage--local-lab-floci-az)
 
 ### High Availability
 
@@ -257,7 +259,7 @@ Or simply:
 ./scripts/cidr_calculator.sh 24
 ```
 
-## Hands-on Lab Evidences (Floci-AZ Integration)
+## Storage & Local Lab (Floci-AZ)
 
 ### 1. Azure Blob Storage (Container: `stlabaz900`)
 
@@ -291,7 +293,7 @@ Queue storage facilitates reliable, asynchronous messaging between distributed c
 
 ---
 
-## 🌐 Public Access Endpoints
+## Public Access Endpoints
 
 Each Azure Storage service exposes a public REST endpoint constructed using the Storage Account name:
 
