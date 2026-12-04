@@ -384,3 +384,68 @@ MFA is based on three core categories:
 
 - **Identity Providers**: Consumers can authenticate using social accounts (Google, Facebook), local app accounts, or third-party SAML/OAuth providers.
 - **Authentication Experience**: Access is controlled through configurable sign-up and sing-in user flow and custom policies inside a separate Azure AD B2C tenant, keeping consumer identities isolated from your corporate environment.
+
+## Conditional Access
+
+**Conditional Access** is a Microsoft Entra feature that evaluates signals to enforce organizational access policies (acting like an automated if-then statement: if a signal condition is met, then an action such as blocking access or requiring MFA is triggered).
+
+Core signals evaluated:
+
+1. User or group membership
+2. IP location
+3. Device state/compliance
+4. Target application
+5. Risk detection
+
+By combining theses signals, Conditional Access provides fine-grained protection beyond basic MFA - for instance, automatically blocking sign-in attempts that originate from unusual IP range or outside standard working hours.
+
+## Role-Based Access Control (RBAC)
+
+**Azure RBAC** is an authorization system built on Azure Resource Manager (ARM) that provides **fine-grained access management** for Azure resources. It enforces the principle of least privilege, ensuring users only have the permissions required to perform their tasks, and requires ongoing monitoring.
+
+**Core Benefits**:
+
+- **Fine-grained access control**: Define exact actions allowed on specific resources.
+- **Segregation of duties**: Divide responsibilities across teams safely.
+- **Portal and resource governance**: Manage access to both Azure portal and underlying resources
+
+### Scope and Inheritance (Top-to-Bottom)
+
+Access is assigned by linking a **Security Principal** (user, group, or application in Microsoft Entra ID) to a **Role** at a specific **Scope** (Management Group, Subscription, Resource Group, or single Resource). Because permissions flow from top to bottom, permissions assigned at a parent scope (such as a Subscription or Resource Group) are automatically inherited by all child resource beneath it.
+
+## Zero Trust
+
+Unlike the **Classical Approach** - which relies on perimeter security by assuming everything inside of a "safe" corporate network can be trusted - **Zero Trust** protects assets regardless of where they are located through a central security policy.
+
+The Zero Trust model is built on three core principles:
+
+1. **Verify Explicitly**: Always authenticated and authorize based on all available data points (such as user identity, location, device health, service/workload, and data classification).
+2. **Use least privilege access**: Limit user access with Just-In-Time (JIT) and Just-Enough-Access (JEA) policies to minimize risk.
+3. **Assume breach**: Operate under the assumption that a breach has already occurred or will occur, minimizing the blast radius through micro-segmentation and end-to-end encryption.
+
+## Defense in Depth (Seven-Layer Protection)
+
+**Defense in Depth** uses a layered security approach to protect data and systems.
+If an attacker breaches one layer, subsequent layers contain the threat and prevent unauthorized access to the core data.
+
+1. **Physical Security**: Safeguards physical datacenter buildings and hardware.
+2. **Identity and Access**: Enforces authentication, authorization, and least-privilege access control.
+3. **Perimeter**: Uses perimeter defenses (such as Azure DDoS protection and firewalls) to filter malicious external traffic.
+4. **Network**: Limits connectivity and segments resources (e.g. VNets, subnets, NSGs) to prevent lateral movement.
+5. **Compute**: Hardens VMs and hosts through OS updates, antimalware, and restricting direct internet exposure.
+6. **Application**: Ensure applications are designed securely and free of code vulnerabilities.
+7. **Data**: Protects the confidentiality and integrity of business and customer data at rest and in transit.
+
+While the cloud provider supplies the security tools and physical protections, the cloud customer is responsible for properly configuring resources and securing applications and data.
+
+## Microsoft Defender For Cloud
+
+**Microsoft Defender for Cloud** is a cloud-native security monitoring tool that protects workloads across Azure, on-premises datacenters, AWS, and GCP.
+It delivers continuous visibility into threats, tracks suspicious sing-in attempts and their sources, performs vulnerability assessments, and provides guided remediation steps.
+Plans can be enabled granularly per resource layer - such as servers, databases, and storage accounts.
+
+### Core Features
+
+- **Security Recommendations**: Continuously assesses posture and provides remediation guidance
+- **Threat & Malware Protection**: Detects and blocks malware and active attacks across workloads
+- **Just-In-Time (JIT) VM Access**: Locks down inbound traffic to management ports (such as SSH and RDP) and opens them only when needed for a limited time
