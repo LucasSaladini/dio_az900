@@ -301,3 +301,86 @@ Each Azure Storage service exposes a public REST endpoint constructed using the 
 - **File Service Endpoint:** `https://<storage-account-name>.file.core.windows.net`
 - **Queue Service Endpoint:** `https://<storage-account-name>.queue.core.windows.net`
 - **Table Service Endpoint:** `https://<storage-account-name>.table.core.windows.net`
+
+## Access, Identity and Security
+
+### Identities
+
+To manage these three pillars, Microsoft offers a directory service on Azure's, including **Microsoft Entra ID** abd **Microsoft Entra Domain Services**.
+It is also possible to use the authentication methods available on Azure, such as SSO (Single-Sign On), MFA (Multi-Factor Authentication) and login without password using Microsoft Hello.
+To prevent that outside users such as a third-party company that needs to perform an audit on the cloud or a consultancy company uses the private cloud, it is possible to use external identities and create guests access on Azure.
+
+### Access
+
+Regarding access on Azure, it is possible to use the **Conditional Access** of Microsoft Entra to set up what each user can view or access on the cloud.
+Taking a step deeper, it is possible to add a more fine-grained layer using **RBAC** (Role-Based Access Control) which will allow to set up what each user, resource group or signature can view, edit, add or remove on Azure.
+
+### Security
+
+Cloud security is based on the **Zero Trust Concept** that has the following premises:
+
+- Verify explicitly: Never trust by default; always authenticate and authorize every access request.
+- Use least privilege access: Grant users only the minimum permissions needed to perform their tasks.
+- Continuous validation: Regularly review and validate whether existing user permissions are still necessary.
+- Assume breach: Minimize the blast radius to prevent unauthorized access, lateral movement, and intentional data leaks.
+
+**Defense in Depth** is a cloud security approach based on layered protection. Instead of relying on a single security control, it applies multiple layers of defense—covering network, identity and authentication, application/web, and data - so that if one control fails, subsequent layers help contain the threat.
+
+**Microsoft Defender for Cloud** is a cloud-native, customizable security solution designed for Cloud Security Posture Management (CSPM) and Cloud Workload Protection (CWPP). Operating as a hybrid and multicloud platform, it provides centralized visibility, threat protection, and security recommendations across Azure, on-premises environments, AWS, and GCP.
+
+## Microsoft Entra ID
+
+Microsoft Entra ID is Microsoft Azure's cloud-based identity and access management (IAM) service. It acts as a directory service that enables users to sign in to Microsoft cloud services, third-party SaaS apps, and custom-developed applications, centralizing identity control and governance.
+
+Unlike traditional on-premises directories, Entra ID relies on modern web-based authentication protocols (such as OAuth 2.0, OpenID Connect, and SAML) rather than legacy protocols like LDAP, Kerberos, or NTLM. Key capabilities include:
+
+- Authentication: Employees sign in to securely access cloud resources.
+- Single Sign-On (SSO): Users log in once to access multiple applications.
+- Application Management: Centralized control over cloud and custom apps.
+- Business-to-Business (B2B): Secure collaboration with external partners and guest users.
+- Device Management: Registration and compliance enforcement for corporate and personal devices.
+
+In hybrid scenarios with an on-premises Active Directory (AD) - which relies on LDAP, Kerberos, and NTLM locally—identities are synchronized to Microsoft Entra ID in the background using Microsoft Entra Connect over secure HTTPS connections.
+
+## Authentication and Authorization
+
+### Authentication
+
+Authentication (AuthN) is the process of verifying the identity of a person, service, or application requesting access to a resource. It establishes the foundation for secure identity and access control by:
+
+1. Identifying the entity requesting access.
+2. Validating legitimate credentials (such as a username and password).
+
+For example, signing in to the Azure Portal is an authentication process—Azure checks if the credentials exist and are valid. However, authentication does not define what the user can create, view, modify, or delete; permissions and access levels are handled by [Authorization](#authorization).
+
+### Authorization
+
+Authorization determines the access level of an authenticated person or service and defines which data they can access and what they can do with it (in Azure, this is typically managed through Role-Based Access Control - RBAC).
+
+## Multi-Factor Authentication
+
+Multi-Factor Authentication (MFA) adds an extra layer of security to identities by requiring two or more verification factors to complete authentication.
+
+MFA is based on three core categories:
+
+1. **Something you know**: A password, PIN, or security question.
+2. **Something you have**: A trusted mobile device (authenticator app/SMS), smart card, or hardware security key.
+3. **Something you are**: Biometric verification (such as a fingerprint or facial recognition) or digital certificate.
+
+## B2B from Microsoft Entra External ID
+
+**External identities** represent people, devices, or services outside your organization. Instead of creating new credentials in your directory, external users sign in using their existing accounts and are added to your tenant as **guests users** with limited permissions.
+
+### B2B Collaboration
+
+**B2B Collaboration** enables secure sharing of applications and Azure resources with external partners, vendors, and contractors:
+
+- **Bring Your Own Identity**: Users authenticated with their existing work/school account (another Microsoft Entra tenant) or social/third-party identity providers (such as Google, Facebook, or SAML/OAuth providers).
+- **Onboarding**: Access is provisioned via direct **invitation** or **self-serving sign-up** into your tenant.
+
+## B2C in Azure AD External Identities
+
+**Azure AD B2C (Business-to-Consumer)** is a Customer Identity and Access Management (CIAM) solution designed for external consumers of your published web and mobile applications.
+
+- **Identity Providers**: Consumers can authenticate using social accounts (Google, Facebook), local app accounts, or third-party SAML/OAuth providers.
+- **Authentication Experience**: Access is controlled through configurable sign-up and sing-in user flow and custom policies inside a separate Azure AD B2C tenant, keeping consumer identities isolated from your corporate environment.
