@@ -469,24 +469,26 @@ run_bicep() {
 	done
 }
 
-mode="${1:-}"
-shift || true
+if [[ "${BASH_SOURCE[0]}" == "${0}" ]]; then
+	mode="${1:-}"
+	shift || true
 
-case "$mode" in
---no-iac)
-	run_no_iac_menu
-	;;
---terraform)
-	run_terraform "${1:-.}" "${2:-730}"
-	;;
---bicep)
-	run_bicep "${1:-}" "${2:-main.bicep}" "${3:-730}"
-	;;
-*)
-	echo "Uso:"
-	echo "  $0 --no-iac"
-	echo "  $0 --terraform [directory] [hours_month]"
-	echo "  $0 --bicep <resource_group> [file.bicep] [hours_month]"
-	exit 1
-	;;
-esac
+	case "$mode" in
+	--no-iac)
+		run_no_iac_menu
+		;;
+	--terraform)
+		run_terraform "${1:-.}" "${2:-730}"
+		;;
+	--bicep)
+		run_bicep "${1:-}" "${2:-main.bicep}" "${3:-730}"
+		;;
+	*)
+		echo "Usage:"
+		echo "  $0 --no-iac"
+		echo "  $0 --terraform [directory] [hours_month]"
+		echo "  $0 --bicep <resource_group> [file.bicep] [hours_month]"
+		exit 1
+		;;
+	esac
+fi
