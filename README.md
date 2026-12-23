@@ -63,6 +63,7 @@ The cloud provides numerous benefits for its users. Among the benefits there are
 8. [Manageability](#manageability)
 9. [Virtual Machines & Local Lab (Floci-AZ)](#virtual-machines--local-lab-floci-az)
 10. [Storage & Local Lab (Floci-AZ)](#storage--local-lab-floci-az)
+11. [Cost Management on Azure](#cost-management-on-azure)
 
 ### High Availability
 
@@ -449,3 +450,92 @@ Plans can be enabled granularly per resource layer - such as servers, databases,
 - **Security Recommendations**: Continuously assesses posture and provides remediation guidance
 - **Threat & Malware Protection**: Detects and blocks malware and active attacks across workloads
 - **Just-In-Time (JIT) VM Access**: Locks down inbound traffic to management ports (such as SSH and RDP) and opens them only when needed for a limited time
+
+## Cost Management on Azure
+
+### Directly Related Cost Factors
+
+#### Resource Type
+
+Costs are specific to each resource. Therefore, the usage that a meter tracks and the number of meter associated with a resource depend on the resource type.
+
+Even within the same resource family, different categories (or tiers) affect the final price.
+
+#### Consumption
+
+In a **consumption-based** model, consumption is one of the primary cost drivers.
+
+There are two main payment options:
+
+1. **Pay-As-You-Go**: Billing is based strictly on actual usage.
+2. **Reservations**: You commit to using a resource for a specific period. For example, if you deploy a virtual machine for a long-running production environment and commit to a 1-year term, a significant discount is applied, generating long-term savings.
+
+#### Maintenance
+
+Monitoring your Azure usage and maintaining your environment helps to identify and reduce unnecessary costs - such as shutting down unused or underutilized virtual machines.
+
+Maintenance also includes shutting down virtual machines during off-hours and reviewing VM sizes/tiers to ensure they match the actual workload. If a machine tier is larger than what is required for the workload, you can downgrade (right-size) it to save money.
+
+#### Geographic Region
+
+Geographic regions directly affect resource pricing and overall Azure costs. The same resource can cost different amounts depending on the region, partly due to local taxes imposed by governments.
+
+#### Network Traffic
+
+While some inbound (ingress) data transfers are free, outbound (egress) data transfers and traffic between Azure resources are billed based on billing zones.
+
+Transferring data between geographic regions - for example, from Brazil to Europe or the USE - incurs costs that must be evaluated. Application communication across multiple endpoints can also generate network charges.
+
+#### Subscription
+
+The subscription type and configuration can also affect costs. For example, a free trial lets you explore select Azure resources at no cost.
+
+Contracts can also influence pricing. A large contract does not necessarily reduce unit costs, through it can provide credits toward certain resources.
+
+### Azure Marketplace
+
+**Azure Marketplace** allows customers to find, try, buy, and provision applications and services from hundreds of leading services providers, all certified to run on Azure.
+
+You can deploy third-party solutions such as firewall (e.g., Fortinet), antivirus tools, network appliances, backup services, and more.
+
+When using a non-native (third-party) resource, any technical support needed must be handled by the **vendor/manufacturer**, not by Microsoft/Azure support.
+
+### Calculating Total Cost on Azure
+
+The **Azure Pricing Calculator** is a tool that helps estimate the cost of Azure products. Configurable options vary by product, but typically include:
+
+- Region
+- Tier
+- Billing options
+- Support options
+- Programs and offers (e.g., agreements available to customers with large contracts)
+- Azure Dev/Test pricing
+
+#### Total Cost of Ownership (TCO) Calculator
+
+The **TCO Calculator** estimates potential cost savings from migrating to Azure. It generates a report comparing on-premises infrastructure costs against the cost of running equivalent products and services on Azure.
+
+#### Azure Management Costs
+
+Azure Cost Management lets you track spending through a dashboard, review average monthly cloud costs, and identify active resources that are driving expenses up.
+
+Setting up alerts is important to flag unusual spending events. The tool validates what is currently in use and generates cost forecasts for upcoming months based on recent usage and current-month spending.
+
+With Azure Cost Management, you can:
+
+- Generate billing reports
+- Enrich billing data
+- Define budgets
+- Configure alerts for when costs exceed defined thresholds
+- Review cost recommendations to optimize resource usage and maximize savings
+
+### Tags
+
+Tags are optional labels that are **not inherited automatically** by default. They provide:
+
+- Metadata for Azure resources
+- Logical organization for resources into a taxonomy
+- Key-value (name-value) pairs
+- Useful grouping for billing and cost allocation
+
+You can create an **Azure Policy** to enforce tag requirements - preventing a resource creation unless all mandatory tags are provided. Through Azure Policy, you can also configure resources to inherit tags from their **Resource Group** or automatically apply a default tag name?value when none is specified.
