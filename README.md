@@ -12,6 +12,7 @@ This repository contains notes and learnings from the DIO AZ-900 Certification B
   - [Cloud Benefits](#cloud-benefits)
   - [Virtual Machines & Local Lab](#virtual-machines--local-lab-floci-az)
   - [Storage & Local Lab (Floci-AZ)](#storage--local-lab-floci-az)
+  - [Governance & Compliance on Azure](#governance--compliance-on-azure)
 
 ## Lessons Learned
 
@@ -539,3 +540,79 @@ Tags are optional labels that are **not inherited automatically** by default. Th
 - Useful grouping for billing and cost allocation
 
 You can create an **Azure Policy** to enforce tag requirements - preventing a resource creation unless all mandatory tags are provided. Through Azure Policy, you can also configure resources to inherit tags from their **Resource Group** or automatically apply a default tag name?value when none is specified.
+
+## Governance & Compliance on Azure
+
+### Blueprints, Policies, and Resource Locks
+
+The user is responsible for maintaining the appropriate company service standards regarding access - determining what can be created and which users can create specific applications or resources.
+
+It is also important to validate everything that is made available within the organization.
+
+#### Azure Policy
+
+**Azure Policy** helps to enforce organizational standards and assess compliance at scale, providing governance and resource consistency across regulatory compliance,cost, and management.
+
+Policies let you create compliance standards across the organization. A policy is **not scoped to a specific user or person** - it defines a standard for the organization regardless of who is trying to create the resource. In this sense, **Azure Policy rules sit above user permissions**.
+
+Policies can be assigned at:
+
+- **Resource Group** level
+- **Subscription** level (recommended/ideal scenario)
+
+Key characteristics of Azure Policy:
+
+- Evaluates and identifies Azure resources that are non-compliant the existing policies.
+- Provides built-in policy definitions and initiatives across categories such as storage, networking, compute, security (Microsoft Defender for Cloud), and monitoring.
+
+Policies have **conditions/states**: a policy can be created and kept **disabled (inactive)**, having no effect on the organization.
+
+When a policy is **enabled (active)** and assigned to a subscription, resources can fall into the following states:
+
+1. **Non-Compliant**: When someone attempts an action that violates a policy (e.g., creating a resource in an unauthorized geographic region), they are blocked or notified that the actions is non-compliant. Existing resources created **before** the policy was assigned are flagged as **non-compliant** rather than being automatically blocked or deleted.
+2. **Remediation**: This determines whether existing non-compliant resources should be automatically corrected. For example, if a company struggles to identify cost centers across a subscription, it can enforce **Tags** on all new resources and apply a remediation task to add a default tag (e.g., *"Validate Tag"* or *"Validate Cost Center"*) to existing resources missing one. During **remediation**, existing non-compliant resources are evaluated and **modified** to reach compliance. Some built-in Azure Policy definitions support remediation tasks, while others do not.
+3. **Compliant**: All resources that meet the specific policy requirements and follow the expected standards.
+
+Policy definitions cover multiple categories, with **standardization** as the central concept. Always keep in mind that Azure Policy focuses on **resource management and standardization**, not on individual permissions.
+
+### Managing Resource Locks
+
+#### Resource Lock
+
+Key characteristics of **Resource Lock**:
+
+1. Protect Azure resources from accidental deletion or modification.
+2. Managed at the **Subscription**, **Resource Group**, or **individual resource** level in the Azure Portal.
+
+The main goal is to preserve the state of a resource and prevent deletion - both **intentional and unintentional**
+
+When a delete lock is applied to a resource group (or any other scope), even a user with full permissions cannot delete the resource unless they also have permission to remove the lock first.
+
+While locks prevent accidents, they can also introduce operational issues. For example, if a delete lock is placed on a resource group used by a backup job that spins up temporary virtual machines, the backup task will fail to delete those VMs after finishing because of the lock. Always evaluate the context, workflows, and potential impacts before applying a lock.
+
+Unlike **Tags** (which are not inherited automatically), **Resource Locks are inherited top-down**: applying a lock at a parent scope (e.g., Resource Group) automatically applies it to all child resources inside it.
+
+| Lock Type        | Read | Update | Delete |
+|------------------|------|--------|--------|
+| **CanNotDelete** | Yes  | Yes    | No     |
+| **ReadOnly**     | Yes  | No     | No     |
+
+When the resource is moved from a resource group to another, its lock is **not transferred** with it.
+
+#### Service Trust Portal
+
+Through the **Service Trust Portal** you can see which strategies Microsoft follows regarding data protection, AI content evaluation, and the protocols and laws governing customer information across different countries and legal frameworks.
+
+The portal also documents how Microsoft meets regulatory standards for specific industries - such as banking, pharmaceuticals, and government sectors.
+
+#### Microsoft Purview
+
+**Microsoft Purview** is a family of data governance, risk, and compliance solutions that provides a unified view of your data across **on-premises**, **multi-cloud**, and **Software as a Service(SaaS)** environments.
+
+When evaluating a database, for example, Microsoft Purview provides detailed visibility down to tables, columns, and rows, as well as who can modify the data.
+
+Main features:
+
+- **Automated data discovery**
+- **Sensitive data classification:** Allows users to label and defined confidentiality levels.
+- **End-to-End data lineage:** Tracks the complete data lifecycle and traceability.
