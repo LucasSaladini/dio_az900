@@ -616,3 +616,78 @@ Main features:
 - **Automated data discovery**
 - **Sensitive data classification:** Allows users to label and defined confidentiality levels.
 - **End-to-End data lineage:** Tracks the complete data lifecycle and traceability.
+
+## Management and Deployment Tools on Azure
+
+### Tools to Interact with Azure
+
+To interact with Azure, the following tools are available:
+
+- Azure Portal
+- Azure Cloud Shell
+- Azure PowerShell
+- Azure CLI
+
+#### Azure Arc
+
+**Azure Arc** is available in the Azure Portal regardless of the subscription model.
+
+It is a multicloud management tool designed to manage resources that live **outside** of Azure - making it especially useful in scenarios where an organization has both an Azure subscription and an **on-premises** environment, which would otherwise require managing two separate platforms.
+
+To onboard on-premises servers, you run an agent script on those machines. Once registered, they appear in the Azure Arc module inside the Azure Portal and can be managed directly from the cloud.
+
+This same approach extends to other cloud providers, such as **Amazon Web Services (AWS)** and **Google Cloud Platform (GCP)**.
+
+**Key point:** Azure Arc is not intended to manage virtual machines or resources that are already running inside Azure - its purpose is to govern and manage what is **outside** Azure.
+
+#### Azure Resource Manager (ARM)
+
+**Azure Resource Manager (ARM)** is the deployment and management layer for Azure that enables you to create, update, and delete resources in your subscription.
+
+It receives management request, validates and translates them into a consistent format that Azure understands, and executes the requested operations - whether creating, updating, or deleting resources.
+
+#### Infrastructure as Code (IaC)
+
+**Infrastructure as Code (IaC)** has become an essential practice for modern cloud environments.
+
+Key characteristic of IaC include:
+
+- **Consistency:** Ensures consistent deployments across the entire cloud ecosystem.
+- **Scale:** Enables configuration management at scale.
+- **Speed:** Quickly provisions additional environments using standardized configurations and build.
+
+#### ARM Templates
+
+**ARM Templates** are JSON files used to define and deploy Azure infrastructure declaratively without writing imperative programming commands.
+
+Key features and benefits of ARM Templates:
+
+- **Declarative syntax:** You define *what* you want to deploy without scripting the steps of *how* to create it.
+- **Repeatable results (Idempotency):** Deploying the same template multiple times produces the same consistent environment state (be careful with globally unique resource names when deploying new instance).
+- **Orchestration:** ARM automatically determines the right order toi deploy interdependent resources.
+- **Modular files:** Templates can be split into smaller, reusable linked files.
+- **Built-in validation:** Templates are validated before deployment to catch errors early instead of failing mid-deployment.
+- **Exportable code:** Existing deployments can be exported as templates to maximize reuse.
+
+##### Azure Bicep
+
+**Azure Bicep** is a domain-specific language (DSL) that uses declarative syntax to deploy and automate Azure resources more cleanly than raw JSON ARM templates.
+
+It is a native Microsoft language compatible **only  with Microsoft Azure**.
+
+```bicep
+param location string = resourceGroup().location
+param storageAccountName string = 'toylaunch${uniqueString(resourceGroup().id)}'
+
+resource storageAccount 'Microsoft.Storage/storageAccounts@2021-06-01' = {
+    name: storageAccountName
+    location: location
+    sku: {
+        name: 'Standard_LRS'
+    }
+    kind: 'StorageV2'
+    properties: {
+        accessTier: 'Hot'
+    }
+}
+```
